@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click the Button Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f0f0;
+        }
+        #gameArea {
+            position: relative;
+            width: 80vw;
+            height: 80vh;
+            margin: 20px auto;
+            border: 3px solid #333;
+            background-color: #fff;
+        }
+        #clickButton {
+            position: absolute;
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        #startButton {
+            padding: 10px 20px;
+            font-size: 20px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        #score, #timer {
+            font-size: 24px;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎯 Click the Button Game 🎯</h1>
+    <p>Click the button as many times as you can in 10 seconds!</p>
+    <div id="score">Score: 0</div>
+    <div id="timer">Time: 10s</div>
+    <div id="gameArea">
+        <button id="clickButton" style="display:none;">Click me!</button>
+    </div>
+    <button id="startButton">Start Game</button>
+
+    <script>
+        const clickButton = document.getElementById('clickButton');
+        const startButton = document.getElementById('startButton');
+        const scoreDisplay = document.getElementById('score');
+        const timerDisplay = document.getElementById('timer');
+        const gameArea = document.getElementById('gameArea');
+
+        let score = 0;
+        let timeLeft = 10;
+        let gameInterval, timerInterval;
+
+        function getRandomPosition() {
+            const areaWidth = gameArea.clientWidth - clickButton.offsetWidth;
+            const areaHeight = gameArea.clientHeight - clickButton.offsetHeight;
+            const randomX = Math.random() * areaWidth;
+            const randomY = Math.random() * areaHeight;
+            clickButton.style.left = randomX + 'px';
+            clickButton.style.top = randomY + 'px';
+        }
+
+        clickButton.addEventListener('click', () => {
+            score++;
+            scoreDisplay.textContent = `Score: ${score}`;
+            getRandomPosition();
+        });
+
+        startButton.addEventListener('click', () => {
+            score = 0;
+            timeLeft = 10;
+            scoreDisplay.textContent = `Score: ${score}`;
+            timerDisplay.textContent = `Time: ${timeLeft}s`;
+            clickButton.style.display = 'block';
+            getRandomPosition();
+            startButton.disabled = true;
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerDisplay.textContent = `Time: ${timeLeft}s`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    clearInterval(gameInterval);
+                    clickButton.style.display = 'none';
+                    startButton.disabled = false;
+                    alert(`⏰ Time's up! Your final score is: ${score}`);
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
